@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2 - ПП-22, Летнянчин Назар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Завдання 2. Обчислення арифметичних виразів</h1>
+            <p><strong>Студент:</strong> Летнянчин Назар, група ПП-22</p>
+        </header>
+
+        <main>
+            <div class="task">
+                <h3>Базові арифметичні операції</h3>
+                <button onclick="basicOperations()">Виконати базові операції</button>
+                <div id="basicResult" class="result"></div>
+            </div>
+
+            <div class="task">
+                <h3>Складні математичні вирази</h3>
+                <button onclick="complexExpressions()">Обчислити складні вирази</button>
+                <div id="complexResult" class="result"></div>
+            </div>
+
+            <div class="task">
+                <h3>Власні арифметичні вирази</h3>
+                <button onclick="customExpressions()">Обчислити власні вирази</button>
+                <div id="customResult" class="result"></div>
+            </div>
+
+            <a href="index.html">← Назад до головної сторінки</a>
+        </main>
+    </div>
+
+    <script>
+        function basicOperations() {
+            const a = 15;
+            const b = 4;
+            
+            let result = `<h4>Базові операції з числами ${a} та ${b}:</h4>`;
+            result += `<p>Додавання: ${a} + ${b} = ${a + b}</p>`;
+            result += `<p>Віднімання: ${a} - ${b} = ${a - b}</p>`;
+            result += `<p>Множення: ${a} * ${b} = ${a * b}</p>`;
+            result += `<p>Ділення: ${a} / ${b} = ${a / b}</p>`;
+            result += `<p>Залишок від ділення: ${a} % ${b} = ${a % b}</p>`;
+            result += `<p>Піднесення до степеня: ${a} ** ${b} = ${a ** b}</p>`;
+            
+            document.getElementById('basicResult').innerHTML = result;
+        }
+
+        function complexExpressions() {
+            const x = 10;
+            const y = 3;
+            const z = 7;
+            
+            let result = `<h4>Складні математичні вирази:</h4>`;
+            result += `<p>Вираз 1: (${x} + ${y}) * ${z} = ${(x + y) * z}</p>`;
+            result += `<p>Вираз 2: ${x} ** 2 + ${y} ** 2 = ${x**2 + y**2}</p>`;
+            result += `<p>Вираз 3: (${x} * ${y} + ${z}) / ${y} = ${(x*y + z)/y}</p>`;
+            result += `<p>Вираз 4: ${x} % ${y} + ${z} = ${x%y + z}</p>`;
+            
+            document.getElementById('complexResult').innerHTML = result;
+        }
+
+        function customExpressions() {
+            const num1 = parseFloat(prompt("Введіть перше число:", "8"));
+            const num2 = parseFloat(prompt("Введіть друге число:", "3"));
+            
+            if (!isNaN(num1) && !isNaN(num2)) {
+                let result = `<h4>Результати обчислень з числами ${num1} та ${num2}:</h4>`;
+                result += `<p>Середнє арифметичне: (${num1} + ${num2}) / 2 = ${(num1 + num2) / 2}</p>`;
+                result += `<p>Різниця квадратів: ${num1}² - ${num2}² = ${num1**2 - num2**2}</p>`;
+                result += `<p>Подвійна сума: 2 * (${num1} + ${num2}) = ${2 * (num1 + num2)}</p>`;
+                result += `<p>Відношення з округленням: ${num1} / ${num2} ≈ ${(num1/num2).toFixed(2)}</p>`;
+                
+                document.getElementById('customResult').innerHTML = result;
+            } else {
+                alert("Будь ласка, введіть коректні числа!");
+            }
+        }
+    </script>
+</body>
+</html>

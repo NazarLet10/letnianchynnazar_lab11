@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4 - ПП-22, Летнянчин Назар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Завдання 4. Формування динамічних сторінок</h1>
+            <p><strong>Студент:</strong> Летнянчин Назар, група ПП-22</p>
+        </header>
+
+        <main>
+            <div class="task">
+                <h3>Метод document.write()</h3>
+                <p>Метод <code>document.write()</code> використовується для динамічного створення контенту на сторінці.</p>
+                <button onclick="dynamicWrite()">Створити динамічний контент</button>
+                <div id="writeResult"></div>
+            </div>
+
+            <div class="task">
+                <h3>Власний динамічний контент</h3>
+                <button onclick="createPersonalContent()">Створити персональний контент</button>
+                <div id="personalContent"></div>
+            </div>
+
+            <a href="index.html">← Назад до головної сторінки</a>
+        </main>
+    </div>
+
+    <script>
+        function dynamicWrite() {
+            const outputDiv = document.getElementById('writeResult');
+            outputDiv.innerHTML = ''; // Очищаємо попередній вміст
+            
+            // Створюємо новий документ у div-елементі
+            const currentDate = new Date();
+            const hours = currentDate.getHours();
+            const minutes = currentDate.getMinutes();
+            const seconds = currentDate.getSeconds();
+            
+            let content = `<h4>Динамічно створений контент:</h4>`;
+            content += `<p><strong>Поточна дата та час:</strong> ${currentDate.toLocaleString('uk-UA')}</p>`;
+            content += `<p><strong>Час у секундах з початку доби:</strong> ${hours * 3600 + minutes * 60 + seconds} сек</p>`;
+            content += `<p><strong>Рік:</strong> ${currentDate.getFullYear()}</p>`;
+            content += `<p><strong>Місяць:</strong> ${currentDate.toLocaleString('uk-UA', { month: 'long' })}</p>`;
+            content += `<p><strong>День тижня:</strong> ${currentDate.toLocaleString('uk-UA', { weekday: 'long' })}</p>`;
+            
+            outputDiv.innerHTML = content;
+        }
+
+        function createPersonalContent() {
+            const name = prompt("Введіть ваше ім'я:", "Назар");
+            const course = prompt("Введіть ваш курс:", "2");
+            const subject = prompt("Введіть улюблений предмет:", "Програмування");
+            
+            if (name && course && subject) {
+                const personalDiv = document.getElementById('personalContent');
+                personalDiv.innerHTML = '';
+                
+                let personalContent = `<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 15px 0;">`;
+                personalContent += `<h3 style="color: white; text-align: center;">Персональна інформація</h3>`;
+                personalContent += `<div style="display: flex; justify-content: space-around; flex-wrap: wrap;">`;
+                personalContent += `<div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">`;
+                personalContent += `<h4 style="color: white;">Основна інформація</h4>`;
+                personalContent += `<p><strong>Ім'я:</strong> ${name}</p>`;
+                personalContent += `<p><strong>Курс:</strong> ${course}</p>`;
+                personalContent += `<p><strong>Предмет:</strong> ${subject}</p>`;
+                personalContent += `</div>`;
+                
+                personalContent += `<div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">`;
+                personalContent += `<h4 style="color: white;">Додаткова інформація</h4>`;
+                personalContent += `<p><strong>Група:</strong> ПП-22</p>`;
+                personalContent += `<p><strong>Дата створення:</strong> ${new Date().toLocaleDateString('uk-UA')}</p>`;
+                personalContent += `<p><strong>Час створення:</strong> ${new Date().toLocaleTimeString('uk-UA')}</p>`;
+                personalContent += `</div>`;
+                personalContent += `</div>`;
+                personalContent += `</div>`;
+                
+                personalDiv.innerHTML = personalContent;
+            }
+        }
+
+        // Додаємо базовий контент при завантаженні сторінки
+        document.addEventListener('DOMContentLoaded', function() {
+            const personalDiv = document.getElementById('personalContent');
+            personalDiv.innerHTML = '<p style="text-align: center; color: #7f8c8d;">Натисніть кнопку вище для створення персонального контенту</p>';
+        });
+    </script>
+</body>
+</html>

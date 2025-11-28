@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 - ПП-22, Летнянчин Назар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Завдання 1. Робота з діалоговими вікнами</h1>
+            <p><strong>Студент:</strong> Летнянчин Назар, група ПП-22</p>
+        </header>
+
+        <main>
+            <div class="task">
+                <h3>Діалогові вікна в JavaScript</h3>
+                <p>У JavaScript існують три основні типи діалогових вікон:</p>
+                <ul>
+                    <li><code>alert()</code> - для виведення повідомлень</li>
+                    <li><code>prompt()</code> - для введення даних</li>
+                    <li><code>confirm()</code> - для підтвердження дій</li>
+                </ul>
+                
+                <button onclick="showAlert()">Показати alert</button>
+                <button onclick="showPrompt()">Показати prompt</button>
+                <button onclick="showConfirm()">Показати confirm</button>
+                
+                <div id="result1" class="result"></div>
+            </div>
+
+            <div class="task">
+                <h3>Власний приклад</h3>
+                <button onclick="personalInfo()">Введення персональних даних</button>
+                <div id="result2" class="result"></div>
+            </div>
+
+            <a href="index.html">← Назад до головної сторінки</a>
+        </main>
+    </div>
+
+    <script>
+        function showAlert() {
+            alert("Це повідомлення з використанням alert()!");
+        }
+
+        function showPrompt() {
+            const name = prompt("Будь ласка, введіть ваше ім'я:", "Іван");
+            if (name) {
+                document.getElementById('result1').innerHTML = 
+                    `<p>Вітаємо, <strong>${name}</strong>! Дякуємо за введення даних.</p>`;
+            }
+        }
+
+        function showConfirm() {
+            const isConfirmed = confirm("Ви впевнені, що хочете продовжити?");
+            document.getElementById('result1').innerHTML = 
+                `<p>Результат підтвердження: <strong>${isConfirmed ? 'Так' : 'Ні'}</strong></p>`;
+        }
+
+        function personalInfo() {
+            const firstName = prompt("Введіть ваше ім'я:");
+            const lastName = prompt("Введіть ваше прізвище:");
+            const age = prompt("Введіть ваш вік:");
+            
+            if (firstName && lastName && age) {
+                const message = `Дані користувача:<br>
+                                <strong>Ім'я:</strong> ${firstName}<br>
+                                <strong>Прізвище:</strong> ${lastName}<br>
+                                <strong>Вік:</strong> ${age} років`;
+                document.getElementById('result2').innerHTML = message;
+            }
+        }
+    </script>
+</body>
+</html>

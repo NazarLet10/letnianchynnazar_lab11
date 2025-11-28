@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3 - ПП-22, Летнянчин Назар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Завдання 3. Обчислення площі і периметра n-кутника</h1>
+            <p><strong>Студент:</strong> Летнянчин Назар, група ПП-22</p>
+        </header>
+
+        <main>
+            <div class="task">
+                <h3>Обчислення площі та периметра правильного n-кутника</h3>
+                <p>Формули для правильного n-кутника, описаного біля кола радіуса R:</p>
+                <ul>
+                    <li><strong>Периметр:</strong> P = 2 * n * R * tan(π/n)</li>
+                    <li><strong>Площа:</strong> S = n * R² * tan(π/n)</li>
+                </ul>
+                
+                <button onclick="calculatePolygon()">Розрахувати параметри n-кутника</button>
+                <div id="polygonResult" class="result"></div>
+            </div>
+
+            <div class="task">
+                <h3>Використання об'єкта Math</h3>
+                <button onclick="showMathExamples()">Показати приклади з Math</button>
+                <div id="mathResult" class="result"></div>
+            </div>
+
+            <a href="index.html">← Назад до головної сторінки</a>
+        </main>
+    </div>
+
+    <script>
+        function calculatePolygon() {
+            const n = parseInt(prompt("Введіть кількість сторін n-кутника:", "6"));
+            const R = parseFloat(prompt("Введіть радіус описаного кола R:", "10"));
+            
+            if (!isNaN(n) && !isNaN(R) && n >= 3 && R > 0) {
+                // Обчислення за формулами
+                const perimeter = 2 * n * R * Math.tan(Math.PI / n);
+                const area = n * Math.pow(R, 2) * Math.tan(Math.PI / n);
+                
+                let result = `<h4>Результати для ${n}-кутника з радіусом R = ${R}:</h4>`;
+                result += `<p><strong>Периметр:</strong> P = 2 × ${n} × ${R} × tan(π/${n}) = ${perimeter.toFixed(4)}</p>`;
+                result += `<p><strong>Площа:</strong> S = ${n} × ${R}² × tan(π/${n}) = ${area.toFixed(4)}</p>`;
+                result += `<p><strong>Довжина сторони:</strong> a = ${(perimeter/n).toFixed(4)}</p>`;
+                
+                document.getElementById('polygonResult').innerHTML = result;
+            } else {
+                alert("Будь ласка, введіть коректні дані! n ≥ 3, R > 0");
+            }
+        }
+
+        function showMathExamples() {
+            const num = 16.7;
+            
+            let result = `<h4>Приклади використання об'єкта Math:</h4>`;
+            result += `<p>Math.sqrt(${num}) = ${Math.sqrt(num).toFixed(4)}</p>`;
+            result += `<p>Math.pow(${num}, 2) = ${Math.pow(num, 2).toFixed(4)}</p>`;
+            result += `<p>Math.round(${num}) = ${Math.round(num)}</p>`;
+            result += `<p>Math.floor(${num}) = ${Math.floor(num)}</p>`;
+            result += `<p>Math.ceil(${num}) = ${Math.ceil(num)}</p>`;
+            result += `<p>Math.abs(-${num}) = ${Math.abs(-num)}</p>`;
+            result += `<p>Math.sin(π/4) = ${Math.sin(Math.PI/4).toFixed(4)}</p>`;
+            result += `<p>Math.cos(π/3) = ${Math.cos(Math.PI/3).toFixed(4)}</p>`;
+            result += `<p>Випадкове число: Math.random() = ${Math.random().toFixed(4)}</p>`;
+            
+            document.getElementById('mathResult').innerHTML = result;
+        }
+    </script>
+</body>
+</html>
